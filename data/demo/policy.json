@@ -1,0 +1,25 @@
+{
+  "thresholds": {
+    "review_days_max": 180,
+    "dormant_days_max": 90,
+    "breach_notice_hours_max": 72,
+    "max_records_without_approval": 100000,
+    "offboarding_days_max": 30
+  },
+  "breach": {
+    "internal_sla_hours": 72
+  },
+  "require": {
+    "dpa": true,
+    "mfa": true,
+    "individual_accounts": true,
+    "audit_rights_for_special": true
+  },
+  "weights": {},
+  "bands": [
+    { "min": 75, "band": "critical" },
+    { "min": 50, "band": "high" },
+    { "min": 25, "band": "medium" },
+    { "min": 0, "band": "low" }
+  ]
+}

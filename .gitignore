@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+revocation-state.json
+revocation-state.json.tmp
+vendorscope-report.html
+vendorscope.sarif
+audit.json

@@ -1,0 +1,335 @@
+{
+  "organisation": {
+    "name": "Umoya Health Administrators (Pty) Ltd",
+    "regulator": "Information Regulator (South Africa)",
+    "popia_applies": true,
+    "gdpr_applies": false,
+    "timezone_offset": "+02:00"
+  },
+  "vendors": [
+    {
+      "id": "zola-rewards",
+      "name": "Zola Rewards Services (Pty) Ltd",
+      "service": "rewards fulfilment and member support desk",
+      "status": "active",
+      "contract": {
+        "dpa_signed": true,
+        "dpa_date": "2025-03-01",
+        "breach_notice_hours": 96,
+        "audit_rights": true,
+        "subprocessors_approved": false
+      },
+      "access": {
+        "method": "support_remote_session",
+        "mfa": false,
+        "individual_accounts": false,
+        "account_count": 5,
+        "dormant_accounts": 2,
+        "last_review_days": 214
+      },
+      "data": {
+        "categories": ["contact", "identity", "financial"],
+        "record_estimate": 420000,
+        "special_personal": false,
+        "cross_border": []
+      },
+      "subprocessors": ["cloudhost-za"],
+      "notes": "Support agents open member records in the admin console. Sessions are not recorded."
+    },
+    {
+      "id": "cloudhost-za",
+      "name": "CloudHost ZA (Pty) Ltd",
+      "service": "hosting and encrypted backups",
+      "status": "active",
+      "contract": {
+        "dpa_signed": true,
+        "dpa_date": "2024-11-12",
+        "breach_notice_hours": 24,
+        "audit_rights": true,
+        "subprocessors_approved": true
+      },
+      "access": {
+        "method": "sso_oauth",
+        "mfa": true,
+        "individual_accounts": true,
+        "account_count": 12,
+        "dormant_accounts": 0,
+        "last_review_days": 90
+      },
+      "data": {
+        "categories": ["identity", "health"],
+        "record_estimate": 900000,
+        "special_personal": false,
+        "cross_border": []
+      },
+      "subprocessors": [],
+      "notes": "Backups include the claims warehouse, so health information sits here too."
+    },
+    {
+      "id": "sentinel-support",
+      "name": "Sentinel Support Platform",
+      "service": "shared service desk used by the group and three scheme administrators",
+      "status": "active",
+      "contract": {
+        "dpa_signed": true,
+        "dpa_date": "2025-06-30",
+        "breach_notice_hours": 72,
+        "audit_rights": true,
+        "subprocessors_approved": true
+      },
+      "access": {
+        "method": "support_remote_session",
+        "mfa": false,
+        "individual_accounts": false,
+        "account_count": 4,
+        "dormant_accounts": 3,
+        "last_review_days": 300
+      },
+      "data": {
+        "categories": ["identity", "financial", "health"],
+        "record_estimate": 240000,
+        "special_personal": false,
+        "cross_border": []
+      },
+      "subprocessors": ["cloudhost-za"],
+      "downstream_controllers": [
+        {
+          "name": "Khanya Medical Scheme",
+          "relationship": "scheme administrator on the shared platform",
+          "data_categories": ["identity", "health"],
+          "record_estimate": 180000
+        },
+        {
+          "name": "Bokamoso Health Plan",
+          "relationship": "scheme administrator on the shared platform",
+          "data_categories": ["identity", "health", "financial"],
+          "record_estimate": 120000
+        },
+        {
+          "name": "Tsela Benefits",
+          "relationship": "benefits administrator on the shared platform",
+          "data_categories": ["identity", "financial"],
+          "record_estimate": 80000
+        }
+      ],
+      "notes": "One platform, four organisations' data. A breach here is four notifications, not one."
+    },
+    {
+      "id": "lablink-portal",
+      "name": "LabLink Results Portal",
+      "service": "pathology results portal used by two independent laboratories",
+      "status": "active",
+      "contract": {
+        "dpa_signed": true,
+        "dpa_date": "2025-09-15",
+        "breach_notice_hours": 48,
+        "audit_rights": true,
+        "subprocessors_approved": true
+      },
+      "access": {
+        "method": "db_read_replica",
+        "mfa": true,
+        "individual_accounts": true,
+        "account_count": 6,
+        "dormant_accounts": 0,
+        "last_review_days": 120
+      },
+      "data": {
+        "categories": ["identity", "health"],
+        "record_estimate": 150000,
+        "special_personal": true,
+        "cross_border": []
+      },
+      "subprocessors": [],
+      "downstream_controllers": [
+        {
+          "name": "Du Toit Pathology",
+          "relationship": "laboratory sending results through the portal",
+          "data_categories": ["identity", "health"],
+          "record_estimate": 90000
+        },
+        {
+          "name": "Ridge Laboratories",
+          "relationship": "laboratory sending results through the portal",
+          "data_categories": ["identity", "health"],
+          "record_estimate": 60000
+        }
+      ],
+      "notes": "Read replica sits inside the portal's own network; the laboratories never see each other's results."
+    },
+    {
+      "id": "mailrelay-eu",
+      "name": "MailRelay EU BV",
+      "service": "campaign email and member CRM",
+      "status": "active",
+      "contract": {
+        "dpa_signed": true,
+        "dpa_date": "2024-02-01",
+        "breach_notice_hours": 72,
+        "audit_rights": false,
+        "subprocessors_approved": true
+      },
+      "access": {
+        "method": "bulk_export",
+        "mfa": true,
+        "individual_accounts": true,
+        "account_count": 4,
+        "dormant_accounts": 0,
+        "last_review_days": 400
+      },
+      "data": {
+        "categories": ["contact", "identity"],
+        "record_estimate": 800000,
+        "special_personal": false,
+        "cross_border": ["IE", "DE"]
+      },
+      "subprocessors": [],
+      "notes": "Nightly member extract. The s72 assessment was promised in 2024 and never filed."
+    },
+    {
+      "id": "legacy-claims",
+      "name": "Legacy Claims Bureau",
+      "service": "claims assessment, contract ended March 2026",
+      "status": "terminated",
+      "contract": {
+        "dpa_signed": false,
+        "dpa_date": null,
+        "breach_notice_hours": null,
+        "audit_rights": false,
+        "subprocessors_approved": false
+      },
+      "access": {
+        "method": "api_key_shared",
+        "mfa": false,
+        "individual_accounts": false,
+        "account_count": 2,
+        "dormant_accounts": 2,
+        "last_review_days": 520
+      },
+      "data": {
+        "categories": ["identity", "financial", "health"],
+        "record_estimate": 60000,
+        "special_personal": false,
+        "cross_border": []
+      },
+      "subprocessors": [],
+      "notes": "The wind-down was never signed off and the integration key is still in the gateway."
+    },
+    {
+      "id": "analytics-pilot",
+      "name": "Temba Analytics",
+      "service": "member behaviour analytics pilot",
+      "status": "offboarding",
+      "contract": {
+        "dpa_signed": true,
+        "dpa_date": "2026-07-01",
+        "breach_notice_hours": 72,
+        "audit_rights": true,
+        "subprocessors_approved": true
+      },
+      "access": {
+        "method": "bulk_export",
+        "mfa": true,
+        "individual_accounts": true,
+        "account_count": 3,
+        "dormant_accounts": 1,
+        "last_review_days": 45
+      },
+      "data": {
+        "categories": ["contact", "location"],
+        "record_estimate": 20000,
+        "special_personal": false,
+        "cross_border": []
+      },
+      "subprocessors": [],
+      "notes": "Pilot ended in October; the export bucket is still being written to."
+    },
+    {
+      "id": "print-bureau",
+      "name": "Kopano Print Bureau",
+      "service": "physical statements and member letters",
+      "status": "active",
+      "contract": {
+        "dpa_signed": true,
+        "dpa_date": "2025-01-20",
+        "breach_notice_hours": 72,
+        "audit_rights": true,
+        "subprocessors_approved": true
+      },
+      "access": {
+        "method": "manual_email",
+        "mfa": false,
+        "individual_accounts": true,
+        "account_count": 0,
+        "dormant_accounts": 0,
+        "last_review_days": 30
+      },
+      "data": {
+        "categories": ["contact", "identity", "health"],
+        "record_estimate": 12000,
+        "special_personal": false,
+        "cross_border": []
+      },
+      "subprocessors": [],
+      "notes": "No standing access: extracts are mailed per print run and deleted afterwards, on paper."
+    },
+    {
+      "id": "wellness-app",
+      "name": "Vuka Wellness App",
+      "service": "member wellbeing app",
+      "status": "active",
+      "contract": {
+        "dpa_signed": true,
+        "dpa_date": "2026-02-10",
+        "breach_notice_hours": 48,
+        "audit_rights": true,
+        "subprocessors_approved": true
+      },
+      "access": {
+        "method": "sso_oauth",
+        "mfa": true,
+        "individual_accounts": true,
+        "account_count": 2,
+        "dormant_accounts": 0,
+        "last_review_days": 60
+      },
+      "data": {
+        "categories": ["health", "biometric"],
+        "record_estimate": 30000,
+        "special_personal": true,
+        "cross_border": ["US"]
+      },
+      "subprocessors": [],
+      "notes": "Hosted in the United States. Biometric opt-in is per member and revocable."
+    },
+    {
+      "id": "payroll-bureau",
+      "name": "Setsomi Payroll",
+      "service": "payroll for group staff",
+      "status": "active",
+      "contract": {
+        "dpa_signed": true,
+        "dpa_date": "2024-08-01",
+        "breach_notice_hours": 24,
+        "audit_rights": true,
+        "subprocessors_approved": true
+      },
+      "access": {
+        "method": "sso_oauth",
+        "mfa": true,
+        "individual_accounts": true,
+        "account_count": 3,
+        "dormant_accounts": 0,
+        "last_review_days": 60
+      },
+      "data": {
+        "categories": ["contact", "employment"],
+        "record_estimate": 5000,
+        "special_personal": false,
+        "cross_border": []
+      },
+      "subprocessors": [],
+      "notes": "The example the rest of the register should look like."
+    }
+  ]
+}

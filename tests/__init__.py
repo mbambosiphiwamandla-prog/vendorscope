@@ -1,0 +1,1 @@
+"""VendorScope test suite."""
